@@ -76,21 +76,39 @@ const observer = new IntersectionObserver(entries => {
     current.textContent = pad(active+1);
     progress.setAttribute('aria-valuenow', active+1);
     fill.style.width = `${((active+1)/slides.length)*100}%`;
-    next.classList.toggle('is-last', active === slides.length-1);
-    next.setAttribute('aria-label', active === slides.length-1 ? 'Replay story from beginning' : 'Next slide');
     cue.classList.toggle('hidden', active !== 0);
     entry.target.classList.add('is-active');
     if (window.FlowBG) window.FlowBG.setSlide(active);
   });
 }, {threshold:0.48});
 document.querySelectorAll('.slide').forEach(slide => observer.observe(slide));
-next.addEventListener('click', () => {
-  const destination = active === slides.length-1 ? 1 : active+2;
-  const target = document.querySelector(`#slide-${destination}`);
-  if (target) target.scrollIntoView({behavior:'smooth'});
-});
-
+/* Navigation: scroll/swipe on touch, arrow keys on keyboard. The visual
+   Next button is hidden. navIndex advances immediately on each key press
+   so consecutive presses queue correctly instead of waiting for the
+   IntersectionObserver to catch up mid-scroll. */
+let navIndex = 0;
+let programmaticUntil = 0;
+const slideHeight = () => document.querySelector('.slide').getBoundingClientRect().height;
+const scrollToSlide = i => {
+  navIndex = (i + slides.length) % slides.length;
+  programmaticUntil = performance.now() + 1800;
+  const target = document.querySelector(`#slide-${navIndex + 1}`);
+  if (target) window.scrollTo({top: target.offsetTop, behavior:'smooth'});
+};
+const goNext = () => scrollToSlide(navIndex + 1);
+const goPrev = () => scrollToSlide(navIndex - 1);
+if (next) next.addEventListener('click', goNext);
 document.addEventListener('keydown', event => {
-  if (event.key === 'ArrowDown' || event.key === ' ') { event.preventDefault(); next.click(); }
-  if (event.key === 'ArrowUp' && active > 0) document.querySelector(`#slide-${active}`).scrollIntoView({behavior:'smooth'});
+  if (event.key === 'ArrowDown' || event.key === ' ' || event.key === 'PageDown') { event.preventDefault(); goNext(); }
+  if (event.key === 'ArrowUp' || event.key === 'PageUp') { event.preventDefault(); goPrev(); }
 });
+/* Keep navIndex in sync when the user scrolls/swipes manually. */
+let syncTimer;
+window.addEventListener('scroll', () => {
+  if (performance.now() < programmaticUntil) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    const y = document.documentElement.scrollTop || window.scrollY || 0;
+    navIndex = Math.max(0, Math.min(slides.length - 1, Math.round(y / slideHeight())));
+  }, 140);
+}, {passive:true});
