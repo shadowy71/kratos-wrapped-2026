@@ -33,9 +33,6 @@ h1,h2,p{margin:0}
 .flow-bg.no-webgl .flow-fallback{display:block}
 /* HUD */
 .hud{position:fixed;z-index:20;top:0;left:50%;transform:translateX(-50%);width:var(--stage);height:var(--hud-h);padding:calc(env(safe-area-inset-top) + 17px) 27px 0;display:flex;align-items:center;gap:15px;background:linear-gradient(#08090ce8,#08090c00)}
-.wordmark{display:flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font-size:8px;font-weight:900;line-height:1.08;letter-spacing:.13em}
-.wordmark i{font-size:6px;color:#85868e;font-style:normal;letter-spacing:.2em}
-.mark{font-family:var(--font-display);font-size:19px;line-height:1;color:var(--acid);border:1px solid #c6ff3766;width:24px;height:25px;display:grid;place-items:center;font-style:italic}
 .progress{height:2px;background:#ffffff22;flex:1;overflow:hidden;border-radius:5px}
 .progress-fill{width:5%;height:100%;background:linear-gradient(90deg,var(--acid),var(--mint),var(--cyan));transition:width .55s cubic-bezier(.2,.8,.2,1)}
 .counter{font-size:10px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
@@ -80,9 +77,8 @@ h1,h2,p{margin:0}
 .scroll-cue{position:fixed;z-index:21;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 52px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#b9bbc1;font-size:8px;font-weight:800;letter-spacing:.23em;transition:opacity .3s;text-shadow:0 1px 8px #000}
 .scroll-cue i{display:block;width:22px;height:1px;background:var(--acid);animation:cue 1.2s ease-in-out infinite alternate}
 .scroll-cue.hidden{opacity:0;pointer-events:none}
-.next{position:fixed;z-index:22;right:max(calc((100vw - var(--stage))/2 + 20px),20px);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 46px);width:38px;height:38px;border:1px solid #ffffff3a;border-radius:50%;background:#090a0bc9;color:var(--acid);font-size:18px;cursor:pointer;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
-.next:hover{transform:translateY(3px);border-color:var(--acid)}
-.next.is-last{transform:rotate(180deg)}
+/* Visual Next button removed — navigation is scroll (touch) / arrow keys (keyboard) */
+.next{display:none}
 .side-note{display:none;position:fixed;z-index:10;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:7px;font-weight:800;letter-spacing:.22em;color:#696c73}
 .side-note b{color:var(--acid)}
 /* Cover — full-bleed racing photo over the flow */
