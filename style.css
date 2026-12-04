@@ -86,7 +86,7 @@ h1,h2,p{margin:0}
 .cover-tag{display:block;margin-top:34px;color:#c3c4c8;font-size:8px;font-weight:800;letter-spacing:.2em}
 .cover-orbit{position:absolute;z-index:0;right:-110px;top:25%;width:215px;height:215px;border:1px solid #c6ff372e;border-radius:50%;box-shadow:0 0 0 24px #c6ff3708,0 0 0 48px #c6ff3705;pointer-events:none}
 /* Documentary photos — feathered into the flow background, slowly drifting */
-.media-card{--tilt:-1.4deg;--kb-x:2.4%;--kb-y:-1.8%;align-self:flex-end;width:74%;height:clamp(120px,24svh,232px);min-height:92px;overflow:hidden;border-radius:4px;box-shadow:0 0 40px 4px #65edb01c,0 0 80px 10px #52d4eb12;transform:rotate(var(--tilt)) translateY(12px);opacity:0;transition:transform .7s cubic-bezier(.2,.75,.25,1),opacity .7s}
+.media-card{--tilt:-1.4deg;--kb-x:2.4%;--kb-y:-1.8%;align-self:flex-end;width:90%;height:clamp(140px,28svh,272px);min-height:104px;overflow:hidden;border-radius:4px;box-shadow:0 0 40px 4px #65edb01c,0 0 80px 10px #52d4eb12;transform:rotate(var(--tilt)) translateY(12px);opacity:0;transition:transform .7s cubic-bezier(.2,.75,.25,1),opacity .7s}
 .media-card:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#c6ff3726,transparent 30%,transparent 70%,#52d4eb30),linear-gradient(0deg,#08090c35,transparent 38%);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(72% 72% at 50% 50%,#000 44%,transparent 96%);mask-image:radial-gradient(72% 72% at 50% 50%,#000 44%,transparent 96%)}
 .media-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.9) contrast(1.03);opacity:.94;transform:scale(1.07);-webkit-mask-image:radial-gradient(72% 72% at 50% 50%,#000 44%,transparent 96%);mask-image:radial-gradient(72% 72% at 50% 50%,#000 44%,transparent 96%)}
 .has-photo.is-active .media-card{transform:rotate(var(--tilt)) translateY(0);opacity:1;animation:cardfloat 9s ease-in-out infinite alternate}
@@ -104,8 +104,8 @@ h1,h2,p{margin:0}
 .metric-copy p{max-width:36ch;font-size:clamp(14px,calc(var(--stage)*.039),17px);font-weight:700;line-height:1.5;color:#c4aaff}
 .micro-note{margin-top:16px;color:#c2c2c7;font-size:9px;font-weight:800;letter-spacing:.22em}
 .micro-note:before{content:'';display:inline-block;width:5px;height:5px;margin:0 8px 1px 0;background:var(--acid);border-radius:100%}
-.metric .media-card{width:77%}
-.metric[data-index="2"] .media-card{--tilt:1.6deg;width:46%;height:clamp(150px,30svh,270px)}
+.metric .media-card{width:100%;height:clamp(150px,30svh,290px)}
+.metric[data-index="2"] .media-card{--tilt:1.6deg;width:58%;height:clamp(170px,34svh,320px)}
 .metric[data-index="2"] .media-card img{object-fit:contain;background:#e9e9e9;filter:none}
 .metric[data-index="2"].has-photo.is-active .media-card img{animation:posterbreath 14s ease-in-out infinite alternate}
 @keyframes posterbreath{0%{transform:scale(1.02)}100%{transform:scale(1.06)}}
@@ -134,9 +134,9 @@ h1,h2,p{margin:0}
 .index-copy h2{margin-top:52px;font-family:var(--font-display);font-weight:400;font-size:clamp(100px,calc(var(--stage)*.30),158px);line-height:.9}
 .index-copy .unit{font-size:20px;font-weight:700;margin-top:8px}
 .index-copy p{margin-top:20px;color:#b8a0ff;font-size:15px;font-weight:700;max-width:72%}
-.index .media-card{width:64%;height:clamp(110px,19svh,180px)}
+.index .media-card{width:88%;height:clamp(130px,24svh,230px)}
 /* Personality chapter */
-.chapter .media-card{--tilt:1deg;margin-top:20px;width:73%;height:clamp(130px,25svh,240px)}
+.chapter .media-card{--tilt:1deg;margin-top:20px;width:100%;height:clamp(160px,32svh,310px)}
 .chapter .eyebrow{color:#d5d5d7}
 .chapter-copy{font-family:var(--font-display);font-weight:400;font-size:clamp(36px,calc(var(--stage)*.104),56px);line-height:1.02;text-shadow:0 5px 24px #000}
 .chapter-copy p{color:#aaa}
@@ -150,12 +150,12 @@ h1,h2,p{margin:0}
 .repeat{display:inline-block;margin-top:22px;border-top:1px solid #ffffff28;padding-top:11px;color:var(--acid);font-size:9px;font-weight:900;letter-spacing:.2em}
 /* Top genre */
 .genre-label{margin-top:18px;font-size:8px;font-weight:800;letter-spacing:.24em;color:#d3d2d7}
-.genre .media-card{--tilt:-1deg;margin-top:14px;width:70%;height:clamp(120px,22svh,210px)}
+.genre .media-card{--tilt:-1deg;margin-top:14px;width:96%;height:clamp(140px,27svh,260px)}
 .genre-copy p{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,calc(var(--stage)*.115),62px);line-height:1;text-transform:capitalize}
 .genre-copy em{font-style:normal;background:linear-gradient(90deg,#c6ff37,#55d9d9);color:transparent;background-clip:text;-webkit-background-clip:text}
 .genre-copy span{display:block;margin-top:14px;font-size:14px;font-weight:500;color:#d0cfd3}
 /* Most active hour */
-.hour .media-card{--tilt:0deg;margin-top:20px;width:75%;height:clamp(120px,23svh,220px)}
+.hour .media-card{--tilt:0deg;margin-top:20px;width:100%;height:clamp(140px,27svh,260px)}
 .hour-lines{margin-top:18px;height:30px;display:flex;justify-content:space-between;align-items:center;color:#e8e8eb;font-size:9px;font-weight:800;letter-spacing:.08em;opacity:.9}
 .hour-lines:after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#c6ff37b8 12%,#52d4eb99 88%,transparent);z-index:0}
 .hour-lines span{position:relative;z-index:1;padding:5px 4px;background:#0e0e10e6;border-radius:2px}
@@ -165,7 +165,7 @@ h1,h2,p{margin:0}
 .hour-copy p{margin-top:12px;font-size:15px;font-weight:500;color:#dedde0}
 /* Toxic relationship */
 .diag-label{margin-top:18px;max-width:82%;font-size:8px;font-weight:800;letter-spacing:.16em;color:#d0d0d5}
-.relationship .media-card{--tilt:-1deg;margin-top:14px;width:69%;height:clamp(110px,20svh,190px)}
+.relationship .media-card{--tilt:-1deg;margin-top:14px;width:94%;height:clamp(130px,25svh,240px)}
 .relationship-copy>p:first-child{font-family:var(--font-display);font-weight:400;font-size:clamp(36px,calc(var(--stage)*.108),60px);line-height:1.02}
 .relationship-copy em{font-style:normal;background:linear-gradient(90deg,#c6ff37,#5ce0d0);color:transparent;background-clip:text;-webkit-background-clip:text}
 .status{display:inline-block;margin-top:14px;color:#cececf;font-size:8px;letter-spacing:.2em;font-weight:800}
@@ -175,7 +175,7 @@ h1,h2,p{margin:0}
 /* Top artist */
 .album-stamp{align-self:flex-end;margin-top:12px;border:1px solid #ffffff60;border-radius:50%;width:74px;height:74px;display:grid;place-content:center;text-align:center;font-size:16px;font-weight:900;line-height:1.1;transform:rotate(12deg);color:var(--acid)}
 .album-stamp span{font-size:5px;letter-spacing:.13em;color:#fff}
-.artist .media-card{--tilt:1deg;margin-top:14px;width:66%;height:clamp(120px,22svh,210px)}
+.artist .media-card{--tilt:1deg;margin-top:14px;width:92%;height:clamp(130px,25svh,240px)}
 .artist-copy small{display:block;color:var(--acid);font-size:8px;font-weight:900;letter-spacing:.2em}
 .artist-copy h2{font-family:var(--font-display);font-weight:400;font-size:clamp(54px,calc(var(--stage)*.175),94px);line-height:.92;margin-top:12px}
 .artist-copy p{margin-top:10px;font-size:15px;font-weight:500;color:#e3e3e5}
@@ -185,7 +185,7 @@ h1,h2,p{margin:0}
 .equalizer i:nth-child(3n){height:54%;animation-delay:-.24s}
 .equalizer i:nth-child(4n){height:94%;animation-delay:-.63s}
 /* Finale */
-.final .media-card{--tilt:-1deg;margin-top:20px;width:75%;height:clamp(130px,25svh,240px)}
+.final .media-card{--tilt:-1deg;margin-top:20px;width:100%;height:clamp(160px,31svh,300px)}
 .final-copy p{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,calc(var(--stage)*.104),56px);line-height:1.02;color:#aaa}
 .final-copy em{display:block;white-space:nowrap;font-style:normal;font-size:1.12em;line-height:1;margin-top:6px;background:linear-gradient(95deg,#c6ff37 3%,#52dfb9 56%,#51b8ff);color:transparent;background-clip:text;-webkit-background-clip:text}
 .final-rule{height:1px;background:#ffffff27;margin:26px 0 14px}
@@ -220,9 +220,9 @@ h1,h2,p{margin:0}
   .cover-tag{margin-top:22px}
   .wrapped-badge{width:clamp(84px,calc(var(--stage)*.24),112px);margin-top:10px}
   .index-copy h2{margin-top:36px;font-size:clamp(88px,calc(var(--stage)*.27),140px)}
-  .media-card{height:clamp(96px,20svh,190px)}
-  .chapter .media-card,.final .media-card{height:clamp(104px,21svh,200px)}
-  .metric[data-index="2"] .media-card{height:clamp(120px,25svh,220px)}
+  .media-card{height:clamp(110px,24svh,220px)}
+  .chapter .media-card,.final .media-card{height:clamp(120px,26svh,240px)}
+  .metric[data-index="2"] .media-card{height:clamp(140px,30svh,260px)}
   .quote-mark{font-size:72px;margin-bottom:12px}
   .quote-copy h2{font-size:clamp(30px,calc(var(--stage)*.096),48px)}
   .album-stamp{width:64px;height:64px;font-size:14px}
