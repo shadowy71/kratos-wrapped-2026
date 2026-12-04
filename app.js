@@ -21,28 +21,38 @@ const slides = [
 
 const story = document.querySelector('#story');
 const pad = n => String(n).padStart(2, '0');
+const GAP = '<div class="gap"></div>';
+const gap = grow => `<div class="gap ${grow}"></div>`;
+
 slides.forEach((s, i) => {
   const section = document.createElement('section');
-  section.className = `slide ${s.kind}${s.photo && !s.kind.includes('cover') ? ' has-photo' : ''}`;
+  const isCover = s.kind.includes('cover');
+  section.className = `slide ${s.kind}${s.photo && !isCover ? ' has-photo' : ''}`;
   section.id = `slide-${i+1}`;
   section.dataset.index = i;
   section.setAttribute('aria-label', `Slide ${i+1} of ${slides.length}`);
-  const photoLayer = s.photo && s.kind.includes('cover') ? `<div class="photo-wash" style="--photo:url('/media/${s.photo}')"></div>` : s.photo ? `<div class="media-card"><img src="/media/${s.photo}" alt="" loading="lazy"><span class="media-chip">KRATOS RACING <b>·</b> 2026</span></div>` : '';
+
+  /* Photos live inside the content flow (framed cards); only the cover gets a full-bleed wash. */
+  const wash = isCover && s.photo ? `<div class="photo-wash" style="--photo:url('/media/${s.photo}')"></div>` : '';
+  const card = s.photo && !isCover ? `<div class="media-card"><img src="/media/${s.photo}" alt="" loading="lazy"><span class="media-chip">KRATOS RACING <b>·</b> 2026</span></div>` : '';
   const footer = `<div class="slide-footer"><span>KRATOS · WRAPPED 2026</span><span>${pad(i+1)} <i>/ ${slides.length}</i></span></div>`;
   const eyebrow = `<div class="eyebrow"><b></b>${s.eyebrow}</div>`;
+  const note = s.note ? `<div class="micro-note">${s.note}</div>` : '';
+  const art = `<div class="art art-${s.art||'none'}" aria-hidden="true"></div>`;
+
   let content = '';
-  if (s.kind.includes('cover')) content = `${eyebrow}<div class="cover-copy"><h1>${s.title}</h1><div class="year">${s.giant}</div><p>${s.line}</p><span class="cover-tag">${s.tag}</span></div><div class="cover-orbit"></div><img class="wrapped-badge" src="/media/wrapped-neon-reference.png" alt="Spotify Wrapped neon reference" loading="lazy">`;
-  else if (s.kind.includes('metric')) content = `${eyebrow}<div class="metric-copy"><h2>${s.value}</h2><div class="unit">${s.unit}</div><div class="rule"></div><p>${s.line}</p></div>${s.note ? `<div class="micro-note">${s.note}</div>` : ''}<div class="art art-${s.art||'none'}" aria-hidden="true"></div>`;
-  else if (s.kind === 'index') content = `${eyebrow}<div class="index-copy"><span class="index-caption">${s.note}</span><div class="gauge"><i></i><i></i><i></i><i></i><i></i><b></b></div><h2>${s.title}</h2><div class="unit">${s.unit}</div><p>${s.line}</p></div>`;
-  else if (s.kind === 'phrase') content = `${eyebrow}<div class="phrase-copy"><p>${s.title}</p><div class="phrase-bottom"><b>${s.value}</b><span>${s.line}</span></div></div><div class="art art-paper"></div>`;
-  else if (s.kind === 'chapter photo') content = `${eyebrow}<div class="chapter-copy"><p>${s.title}</p></div><div class="chapter-flare"></div>`;
-  else if (s.kind === 'quote') content = `${eyebrow}<div class="quote-copy"><span class="quote-mark">“</span><h2>${s.title}</h2><p>${s.line}</p><span class="repeat">↻ &nbsp; ${s.note}</span></div>`;
-  else if (s.kind === 'genre photo') content = `${eyebrow}<div class="genre-label">${s.note}</div><div class="genre-copy"><p>${s.title}</p><span>${s.line}</span></div>`;
-  else if (s.kind === 'hour photo') content = `${eyebrow}<div class="hour-lines"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><div class="hour-copy"><small>${s.note}</small><h2>${s.title}</h2><p>${s.line}</p></div>`;
-  else if (s.kind === 'relationship photo') content = `${eyebrow}<div class="diag-label">${s.note}</div><div class="relationship-copy"><p>${s.title}</p><span class="status">STATUS: IT’S COMPLICATED</span><div class="pulse-line"></div><p class="subline">${s.line}</p></div>`;
-  else if (s.kind === 'artist photo') content = `${eyebrow}<div class="album-stamp">KS—26<br><span>FABRICATION SESSIONS</span></div><div class="artist-copy"><small>${s.note}</small><h2>${s.title}</h2><p>${s.line}</p><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`;
-  else if (s.kind === 'final photo') content = `${eyebrow}<div class="final-copy"><p>${s.title}</p><div class="final-rule"></div><span>${s.line}</span><a href="#slide-1" class="replay">↺ &nbsp; REPLAY THE SEASON</a></div><div class="signature">KRATOS RACING <span>·</span> EST. 2026</div>`;
-  section.innerHTML = `<div class="slide-inner"><div class="texture"></div>${photoLayer}<div class="slide-content">${content}</div>${footer}</div>`;
+  if (isCover) content = `${eyebrow}<img class="wrapped-badge" src="/media/wrapped-neon-reference.png" alt="2026 Wrapped neon badge" loading="lazy">${GAP}<div class="cover-copy"><h1>${s.title}</h1><div class="year">${s.giant}</div><p>${s.line}</p><span class="cover-tag">${s.tag}</span></div><div class="cover-orbit"></div>`;
+  else if (s.kind.includes('metric')) content = `${eyebrow}${gap('g55')}<div class="metric-block"><div class="metric-copy"><h2>${s.value}</h2><div class="unit">${s.unit}</div><div class="rule"></div><p>${s.line}</p></div>${note}</div>${GAP}${card}${art}`;
+  else if (s.kind === 'index') content = `${eyebrow}${gap('g55')}<div class="index-copy"><span class="index-caption">${s.note}</span><div class="gauge"><i></i><i></i><i></i><i></i><i></i><b></b></div><h2>${s.title}</h2><div class="unit">${s.unit}</div><p>${s.line}</p></div>${GAP}${card}`;
+  else if (s.kind === 'chapter photo') content = `${eyebrow}${card}${GAP}<div class="chapter-copy"><p>${s.title}</p></div><div class="chapter-flare"></div>`;
+  else if (s.kind === 'quote') content = `${eyebrow}${gap('g55')}<div class="quote-copy"><span class="quote-mark">“</span><h2>${s.title}</h2><p>${s.line}</p><span class="repeat">↻ &nbsp; ${s.note}</span></div>${GAP}${art}`;
+  else if (s.kind === 'genre photo') content = `${eyebrow}<div class="genre-label">${s.note}</div>${card}${GAP}<div class="genre-copy"><p>${s.title}</p><span>${s.line}</span></div>`;
+  else if (s.kind === 'hour photo') content = `${eyebrow}${card}<div class="hour-lines"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>${GAP}<div class="hour-copy"><small>${s.note}</small><h2>${s.title}</h2><p>${s.line}</p></div>`;
+  else if (s.kind === 'relationship photo') content = `${eyebrow}<div class="diag-label">${s.note}</div>${card}${GAP}<div class="relationship-copy"><p>${s.title}</p><span class="status">STATUS: IT’S COMPLICATED</span><div class="pulse-line"></div><p class="subline">${s.line}</p></div>`;
+  else if (s.kind === 'artist photo') content = `${eyebrow}<div class="album-stamp">KS—26<br><span>FABRICATION SESSIONS</span></div>${card}${GAP}<div class="artist-copy"><small>${s.note}</small><h2>${s.title}</h2><p>${s.line}</p><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`;
+  else if (s.kind === 'final photo') content = `${eyebrow}${card}${GAP}<div class="final-copy"><p>${s.title}</p><div class="final-rule"></div><span>${s.line}</span><br><a href="#slide-1" class="replay">↺ &nbsp; REPLAY THE SEASON</a></div>${gap('g40')}<div class="signature">KRATOS RACING <span>·</span> EST. 2026</div>`;
+
+  section.innerHTML = `<div class="slide-inner"><div class="texture"></div>${wash}<div class="slide-content">${content}</div>${footer}</div>`;
   story.appendChild(section);
 });
 
@@ -66,6 +76,7 @@ const observer = new IntersectionObserver(entries => {
     next.setAttribute('aria-label', active === slides.length-1 ? 'Replay story from beginning' : 'Next slide');
     cue.classList.toggle('hidden', active !== 0);
     entry.target.classList.add('is-active');
+    if (window.FlowBG) window.FlowBG.setSlide(active);
   });
 }, {threshold:0.48});
 document.querySelectorAll('.slide').forEach(slide => observer.observe(slide));
