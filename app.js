@@ -19,6 +19,10 @@ const slides = [
   {kind:'final photo', eyebrow:'YOUR PERSONALITY TYPE', title:'Professionally<br><em>sleep-deprived.</em>', line:'Top 0.1% of workshop survivors.', note:'SEE YOU IN 2027', photo:'page-20.jpeg'}
 ];
 
+/* Colour theme per slide — rotates every 2-3 slides (lime → lavender →
+   coral → cyan → mint → amber → rose) so the story never sits on one palette. */
+const themes = ['t-lime','t-lime','t-lime','t-lavender','t-lavender','t-lavender','t-coral','t-coral','t-cyan','t-cyan','t-cyan','t-mint','t-mint','t-amber','t-amber','t-amber','t-rose','t-rose'];
+
 const story = document.querySelector('#story');
 const pad = n => String(n).padStart(2, '0');
 const GAP = '<div class="gap"></div>';
@@ -27,7 +31,7 @@ const gap = grow => `<div class="gap ${grow}"></div>`;
 slides.forEach((s, i) => {
   const section = document.createElement('section');
   const isCover = s.kind.includes('cover');
-  section.className = `slide ${s.kind}${s.photo && !isCover ? ' has-photo' : ''}`;
+  section.className = `slide ${s.kind}${s.photo && !isCover ? ' has-photo' : ''} ${themes[i] || 't-lime'}`;
   section.id = `slide-${i+1}`;
   section.dataset.index = i;
   section.setAttribute('aria-label', `Slide ${i+1} of ${slides.length}`);
