@@ -35,9 +35,6 @@ h1,h2,p{margin:0}
 .hud{position:fixed;z-index:20;top:0;left:50%;transform:translateX(-50%);width:var(--stage);height:var(--hud-h);padding:calc(env(safe-area-inset-top) + 17px) 27px 0;display:flex;align-items:center;gap:15px;background:linear-gradient(#08090ce8,#08090c00)}
 .progress{height:2px;background:#ffffff22;flex:1;overflow:hidden;border-radius:5px}
 .progress-fill{width:5%;height:100%;background:linear-gradient(90deg,var(--acid),var(--mint),var(--cyan));transition:width .55s cubic-bezier(.2,.8,.2,1)}
-.counter{font-size:10px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
-.counter .current{color:var(--acid)}
-.slash{color:#67696e;margin:0 4px}
 /* Slide stage — transparent so the flow background shows through */
 .slide{position:relative;width:var(--stage);height:100vh;height:100svh;min-height:640px;margin:0 auto;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:transparent}
 /* Per-slide colour themes — rotate every 2-3 slides so the story never
@@ -74,9 +71,6 @@ h1,h2,p{margin:0}
 .slide-footer span:last-child{color:#f5f4f0;letter-spacing:.18em;white-space:nowrap}
 .slide-footer i{font-style:normal;color:#8b8d94}
 /* Controls */
-.scroll-cue{position:fixed;z-index:21;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 52px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#b9bbc1;font-size:8px;font-weight:800;letter-spacing:.23em;transition:opacity .3s;text-shadow:0 1px 8px #000}
-.scroll-cue i{display:block;width:22px;height:1px;background:var(--acid);animation:cue 1.2s ease-in-out infinite alternate}
-.scroll-cue.hidden{opacity:0;pointer-events:none}
 /* Visual Next button removed — navigation is scroll (touch) / arrow keys (keyboard) */
 .next{display:none}
 .side-note{display:none;position:fixed;z-index:10;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:7px;font-weight:800;letter-spacing:.22em;color:#696c73}
@@ -203,7 +197,6 @@ h1,h2,p{margin:0}
 .slide.is-active .cover-copy,.slide.is-active .metric-block,.slide.is-active .index-copy,.slide.is-active .quote-copy,.slide.is-active .chapter-copy,.slide.is-active .genre-copy,.slide.is-active .hour-copy,.slide.is-active .relationship-copy,.slide.is-active .artist-copy,.slide.is-active .final-copy{transform:translateY(0);opacity:1}
 .slide.is-active .year,.slide.is-active .metric-copy h2{animation:numeral .72s cubic-bezier(.15,.8,.2,1) both}
 @keyframes numeral{0%{transform:translateY(22px) scale(.97);opacity:.2}100%{transform:translateY(0) scale(1);opacity:1}}
-@keyframes cue{to{transform:translateX(9px);opacity:.4}}
 @keyframes equalize{to{transform:scaleY(.25);opacity:.55}}
 /* Wider viewports: side note only when it sits fully outside the stage */
 @media(min-width:1100px) and (min-aspect-ratio:3/4){

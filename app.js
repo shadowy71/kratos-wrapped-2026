@@ -62,9 +62,7 @@ slides.forEach((s, i) => {
 
 const progress = document.querySelector('.progress');
 const fill = document.querySelector('.progress-fill');
-const current = document.querySelector('.current');
 const next = document.querySelector('.next');
-const cue = document.querySelector('.scroll-cue');
 let active = 0;
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -73,10 +71,8 @@ const observer = new IntersectionObserver(entries => {
       return;
     }
     active = Number(entry.target.dataset.index);
-    current.textContent = pad(active+1);
     progress.setAttribute('aria-valuenow', active+1);
     fill.style.width = `${((active+1)/slides.length)*100}%`;
-    cue.classList.toggle('hidden', active !== 0);
     entry.target.classList.add('is-active');
     if (window.FlowBG) window.FlowBG.setSlide(active);
   });
