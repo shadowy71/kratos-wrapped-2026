@@ -1,7 +1,7 @@
 const slides = [
   {kind:'cover', eyebrow:'ANNUAL RECAP · 2026', title:'KRATOS<br>WRAPPED', giant:'2026', line:'365 days. One race car.<br>Questionable sleep schedules.', photo:'page-01.jpeg', tag:'THE SEASON, AT FULL THROTTLE'},
   {kind:'metric', eyebrow:'THE WORKSHOP NEVER SLEEPS.', value:'12,480', unit:'hours in the workshop', line:'Caffeine. Calculations. Chaos.', note:'LATE SHIFT', photo:'crew-car.png'},
-  {kind:'metric', eyebrow:'DEADLINE DRIFT', value:'17', unit:'deadlines', line:'Every submission was a last-lap overtake.', art:'deadline', photo:'formula-bharat-poster.png'},
+  {kind:'metric', eyebrow:'DEADLINE DRIFT', value:'17', unit:'deadlines', line:'Every submission was a last-lap overtake.', art:'deadline', photo:'race-front.png'},
   {kind:'metric', eyebrow:'ACADEMIC CASUALTIES', value:'286', unit:'lectures', line:'Engineering came first.<br>Attendance came… sometime.', note:'TIMETABLE · 12 WEEKS', art:'attendance', photo:'team-track.png'},
   {kind:'index', eyebrow:'FACULTY PATIENCE INDEX', title:'09', unit:'professors', line:'We tested more than the car’s limits.', note:'PATIENCE REMAINING · FY 2026', art:'gauge', photo:'crew-car.png'},
   {kind:'metric photo', eyebrow:'ALL-NIGHTERS PULLED', value:'46', unit:'all-nighters', line:'The sun was never on the crew schedule.', note:'03:12 · BAY 01', photo:'page-06.png'},
