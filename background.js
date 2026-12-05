@@ -1,9 +1,10 @@
 /* Kratos Wrapped 2026 — spectral flow background.
    A WebGL shader in the spirit of Spotify Wrapped 2026: smooth rounded
-   "pools" of heat (green → red → violet → blue → cyan → white concentric
-   rings around white-hot cores) plus wide curved rainbow sweeps, hugging
-   the top and bottom edges of an almost-black stage. The centre stays
-   dark so story copy reads. Each slide morphs into its own arrangement.
+   "pools" of heat (green → red → violet → blue → cyan → soft ice
+   concentric rings) plus wide curved rainbow sweeps, hugging the top
+   and bottom edges of an almost-black stage. The centre stays dark and
+   highlights stay restrained so story copy reads clearly. Each slide
+   morphs into its own arrangement.
    Falls back to layered CSS gradients when WebGL is unavailable. */
 (() => {
   const host = document.querySelector('.flow-bg');
@@ -35,19 +36,19 @@ float noise(vec2 p){
              mix(dot(hash2(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)),
                  dot(hash2(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0)), u.x), u.y);
 }
-/* Spectral heat ramp: black → deep green → green → red → violet → blue → cyan → ice white */
+/* Spectral heat ramp: black → deep green → green → red → violet → blue → cyan → soft ice */
 vec3 ramp(float t){
   t = clamp(t, 0.0, 1.0);
   vec3 c = vec3(0.016, 0.028, 0.018);
   c = mix(c, vec3(0.020, 0.145, 0.035), smoothstep(0.00, 0.17, t));
-  c = mix(c, vec3(0.200, 0.650, 0.120), smoothstep(0.17, 0.35, t));
-  c = mix(c, vec3(0.970, 0.270, 0.130), smoothstep(0.35, 0.48, t));
-  c = mix(c, vec3(0.560, 0.530, 1.000), smoothstep(0.48, 0.61, t));
-  c = mix(c, vec3(0.220, 0.540, 1.000), smoothstep(0.61, 0.73, t));
-  c = mix(c, vec3(0.400, 0.920, 1.000), smoothstep(0.73, 0.85, t));
-  c = mix(c, vec3(0.880, 0.990, 1.000), smoothstep(0.85, 0.94, t));
-  c = mix(c, vec3(1.000), smoothstep(0.94, 1.00, t));
-  return c;
+  c = mix(c, vec3(0.190, 0.620, 0.115), smoothstep(0.17, 0.35, t));
+  c = mix(c, vec3(0.920, 0.252, 0.120), smoothstep(0.35, 0.48, t));
+  c = mix(c, vec3(0.520, 0.490, 0.945), smoothstep(0.48, 0.61, t));
+  c = mix(c, vec3(0.195, 0.490, 0.945), smoothstep(0.61, 0.74, t));
+  c = mix(c, vec3(0.265, 0.730, 0.850), smoothstep(0.74, 0.87, t));
+  c = mix(c, vec3(0.530, 0.790, 0.860), smoothstep(0.87, 0.96, t));
+  c = mix(c, vec3(0.680, 0.840, 0.890), smoothstep(0.96, 1.00, t));
+  return c * 0.75;
 }
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
@@ -62,9 +63,9 @@ void main(){
 
   /* Spectral pools: smooth Gaussian blobs anchored just beyond the top
      and bottom edges. Their falloff produces the concentric heat rings
-     (green glow → red → violet → blue → cyan → white core). Amplitudes
-     are kept below saturation so rings stay visible; only overlapping
-     cores blow out to white. */
+     (green glow → red → violet → blue → cyan → subtle ice core). Soft-knee
+     compression below keeps overlapping cores distinct instead of blowing
+     out to flat white. */
   float v = 0.0;
   for (int i = 0; i < 5; i++){
     float fi = float(i);
@@ -91,19 +92,18 @@ void main(){
     float amp = 0.42 + 0.30 * (0.5 + 0.5 * sin(s * 1.07 + side * 1.3));
     v += amp * exp(-yy * yy / (w * w));
   }
-  v = clamp(v * 0.95, 0.0, 1.0);
+  /* soft-knee compression keeps overlapping cores colourful instead of clipping to flat white */
+  v = clamp(v / (1.0 + 0.46 * v), 0.0, 1.0);
 
-  /* keep the centre dark, but let edge colours stay fully vivid */
+  /* keep the centre dark while letting restrained edge colours frame the stage */
   float wob = 0.05 * noise(vec2(p.x * 1.3 + s * 0.5, t * 0.3));
   float top = smoothstep(0.56 + wob, 0.80, uv.y);
   float bot = smoothstep(0.44 - wob, 0.20, uv.y);
   float m = max(top, bot);
   m = m * m * (3.0 - 2.0 * m);
 
-  vec3 bg = vec3(0.085, 0.086, 0.092);
+  vec3 bg = vec3(0.075, 0.076, 0.082);
   vec3 col = mix(bg, ramp(v), m);
-  /* faint bloom where the core is hottest */
-  col += ramp(v) * m * smoothstep(0.86, 1.0, v) * 0.12;
 
   /* dither against banding */
   float dith = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
