@@ -68,8 +68,6 @@ h1,h2,p{margin:0}
 .eyebrow{font-size:clamp(21px,calc(var(--stage)*.062),33px);font-weight:900;line-height:1.14;letter-spacing:.07em;text-transform:uppercase;color:rgb(var(--accent))}
 .eyebrow b{display:inline-block;width:.3em;height:.3em;margin:0 .4em .06em 0;background:rgb(var(--accent));border-radius:50%;box-shadow:0 0 13px rgb(var(--accent)/.65)}
 .slide-footer{position:absolute;z-index:4;left:var(--pad-x);right:var(--pad-x);bottom:max(20px,3.2%);display:flex;justify-content:space-between;gap:12px;color:#9a9ba1;font-size:8px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-.slide-footer span:last-child{color:#f5f4f0;letter-spacing:.18em;white-space:nowrap}
-.slide-footer i{font-style:normal;color:#8b8d94}
 /* Controls */
 /* Visual Next button removed — navigation is scroll (touch) / arrow keys (keyboard) */
 .next{display:none}
