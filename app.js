@@ -24,7 +24,6 @@ const slides = [
 const themes = ['t-lime','t-lime','t-lime','t-lavender','t-lavender','t-lavender','t-coral','t-coral','t-cyan','t-cyan','t-cyan','t-mint','t-mint','t-amber','t-amber','t-amber','t-rose','t-rose'];
 
 const story = document.querySelector('#story');
-const pad = n => String(n).padStart(2, '0');
 const GAP = '<div class="gap"></div>';
 const gap = grow => `<div class="gap ${grow}"></div>`;
 
@@ -39,7 +38,7 @@ slides.forEach((s, i) => {
   /* Photos live inside the content flow (framed cards); only the cover gets a full-bleed wash. */
   const wash = isCover && s.photo ? `<div class="photo-wash" style="--photo:url('/media/${s.photo}')"></div>` : '';
   const card = s.photo && !isCover ? `<div class="media-card"><img src="/media/${s.photo}" alt="" loading="lazy"><span class="media-chip">KRATOS RACING <b>·</b> 2026</span></div>` : '';
-  const footer = `<div class="slide-footer"><span>KRATOS · WRAPPED 2026</span><span>${pad(i+1)} <i>/ ${slides.length}</i></span></div>`;
+  const footer = `<div class="slide-footer"><span>KRATOS · WRAPPED 2026</span></div>`;
   const eyebrow = `<div class="eyebrow"><b></b>${s.eyebrow}</div>`;
   const note = s.note ? `<div class="micro-note">${s.note}</div>` : '';
   const art = `<div class="art art-${s.art||'none'}" aria-hidden="true"></div>`;
